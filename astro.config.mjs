@@ -13,6 +13,7 @@ export default defineConfig({
           'weeks/week-5', 'weeks/week-6', 'weeks/week-7', 'weeks/week-8',
         ] },
         'resources',
+        'about',
       ],
     }),
   ],
