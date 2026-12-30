@@ -1,0 +1,38 @@
+---
+title: "Week 7: Tool calling (project part 1)"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import lab from '../../../../labs/week07.py?raw';
+
+**Goal:** learn tool calling and start an agentic system.
+
+## How tool calling works
+You describe the tools. The model replies with a tool name and arguments. **Your code** runs the tool and sends the result back. The model itself does not execute anything.
+
+## Good tool schemas
+Use a clear name, say when to use the tool, and define each parameter and its type.
+
+## The agent loop
+```text
+retrieve context → decide → call tool → observe → respond or repeat
+```
+Common patterns are **ReAct** (reason and act), planning agents and multi-tool routing.
+
+## Guardrails
+Validate inputs and outputs, handle failures, limit the number of steps, and ask a person before risky actions.
+
+## Demo
+<Code code={lab} lang="python" title="labs/week07.py" />
+
+## Project kickoff
+Combine an LLM, RAG and tools, for example a research assistant, data query agent or support agent.
+
+## Homework
+Have the core agent loop working with at least two tools.
+
+## Quiz
+<Quiz items={[
+  { q: 'Who runs the tool?', options: ['The model weights', 'Your application code', 'The vector store'], answer: 1, why: 'The model only requests the call.' },
+  { q: 'What prevents an endless loop?', options: ['A step limit', 'A longer prompt', 'More tools'], answer: 0, why: 'A hard limit stops the loop whatever the model says.' },
+]} />

@@ -1,0 +1,36 @@
+---
+// items: [{ q, options: [...], answer: index, why }]
+const { items } = Astro.props;
+---
+<div class="quiz not-content">
+  {items.map((item, i) => (
+    <fieldset data-answer={item.answer}>
+      <legend><strong>{i + 1}. {item.q}</strong></legend>
+      {item.options.map((o, j) => (
+        <button type="button" data-i={j}>{o}</button>
+      ))}
+      <p hidden>{item.why}</p>
+    </fieldset>
+  ))}
+</div>
+
+<style>
+  fieldset { border: 1px solid var(--sl-color-gray-5); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+  button { display: block; width: 100%; text-align: left; margin-top: .5rem; padding: .5rem .75rem;
+    border: 1px solid var(--sl-color-gray-5); border-radius: 6px; background: transparent; color: inherit; cursor: pointer; }
+  button.right { border-color: #16a34a; background: #16a34a33; }
+  button.wrong { border-color: #dc2626; background: #dc262633; }
+  p { margin-top: .75rem; }
+</style>
+
+<script>
+  document.querySelectorAll('.quiz fieldset').forEach((box) => {
+    const buttons = box.querySelectorAll('button');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.classList.remove('right', 'wrong'));
+      const ok = b.dataset.i === (box as HTMLElement).dataset.answer;
+      b.classList.add(ok ? 'right' : 'wrong');
+      box.querySelector('p')!.hidden = !ok;
+    }));
+  });
+</script>

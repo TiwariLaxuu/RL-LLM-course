@@ -1,0 +1,45 @@
+---
+title: "Week 1: Intro to AI, ML, DL and RL"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import lab from '../../../../labs/week01.py?raw';
+
+**Goal:** a shared footing before the RL details.
+
+## The big picture
+**AI** is the broad aim of making machines act intelligently. **Machine learning** is AI that learns from data. **Deep learning** is ML using neural networks with many layers. **Reinforcement learning** is learning by acting and receiving rewards, and it can be combined with deep learning.
+
+| Type | Learns from | Example |
+|---|---|---|
+| Supervised | Labelled examples | Spam detection |
+| Unsupervised | Unlabelled data | Customer grouping |
+| Reinforcement | Rewards from its own actions | Game playing |
+
+## Deep learning refresher
+A neural network is a function with adjustable weights. Training changes the weights to reduce error. In RL, a network can estimate values or choose actions when there are too many states for a table. This is called **function approximation**.
+
+## RL vocabulary
+- **Agent:** the learner
+- **Environment:** the world it acts in
+- **State:** the current situation
+- **Action:** what the agent does
+- **Reward:** the feedback signal
+- **Policy:** the rule for choosing actions
+- **Episode:** one run from start to finish
+
+Real uses include game playing, robotics, recommendations and trading research.
+
+## Demo
+<Code code={lab} lang="python" title="labs/week01.py" />
+
+[Open the class Colab notebook](https://drive.google.com/file/d/1MlGXeh7D49x-TvZSE-9VrYMMSerr2iKJ/view?usp=sharing)
+
+## Homework
+Install `gymnasium` and `stable-baselines3`, then run the demo yourself.
+
+## Quiz
+<Quiz items={[
+  { q: 'What does an RL agent learn from?', options: ['Labelled answers', 'Rewards', 'Clusters'], answer: 1, why: 'It acts and uses the reward signal as feedback.' },
+  { q: 'What is a policy?', options: ['A rule for choosing actions', 'The final score', 'The environment'], answer: 0, why: 'A policy maps states to actions.' },
+]} />

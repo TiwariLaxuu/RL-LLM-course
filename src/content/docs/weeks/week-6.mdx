@@ -1,0 +1,40 @@
+---
+title: "Week 6: Using LLMs and types of RAG"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import lab from '../../../../labs/week06.py?raw';
+
+**Goal:** practical usage patterns and RAG variants.
+
+## Prompting
+- **Zero-shot:** instruction only
+- **Few-shot:** instruction with examples
+- **Chain-of-thought:** ask for step-by-step reasoning
+- **Structured output:** require a format such as JSON, then validate it
+
+Common uses are summarisation, classification, extraction, question answering and code generation.
+
+## Types of RAG
+| Type | Idea |
+|---|---|
+| Naive | Retrieve, then generate |
+| Advanced | Query rewriting, re-ranking, hybrid search |
+| Multi-hop | Retrieve again using what was just learned |
+| Agentic | The model calls retrieval as a tool |
+| Graph | Retrieve through a knowledge graph |
+
+## Evaluation
+Test the two stages separately. **Retrieval:** was the right passage found? **Generation:** is the answer supported by it? Typical failures are bad chunking, missed passages and ignored context.
+
+## Demo: hybrid search
+<Code code={lab} lang="python" title="labs/week06.py" />
+
+## Homework
+Improve your week 5 pipeline with one technique from this week, and compare before and after on the same questions.
+
+## Quiz
+<Quiz items={[
+  { q: 'What does hybrid search combine?', options: ['Keyword and semantic search', 'Two LLMs', 'Training and testing'], answer: 0, why: 'Each finds matches the other can miss.' },
+  { q: 'The right passage was retrieved but the answer is wrong. Which stage failed?', options: ['Retrieval', 'Generation', 'Embedding'], answer: 1, why: 'The model had the evidence and did not use it correctly.' },
+]} />

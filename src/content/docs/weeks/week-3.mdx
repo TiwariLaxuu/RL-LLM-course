@@ -1,0 +1,42 @@
+---
+title: "Week 3: Recurrent RL and real-world applications"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import lab from '../../../../labs/week03.py?raw';
+
+**Goal:** apply RL when the agent cannot see the whole state.
+
+## Partial observability
+In a **POMDP** the agent receives an observation that reveals only part of the state. A single price or camera frame may not be enough to decide well.
+
+## Recurrent policies
+An **RNN** or **LSTM** inside the policy or value network carries a hidden memory from step to step. `RecurrentPPO` in `sb3-contrib` is one ready implementation.
+
+## Demo: why memory matters
+This demo gives the agent the remembered signal directly. An LSTM has to learn what to remember.
+
+<Code code={lab} lang="python" title="labs/week03.py" />
+
+## Applications
+| Domain | State | Action | Reward |
+|---|---|---|---|
+| Trading | Market data, position | Buy, sell, hold | Profit and loss after costs |
+| Robotics | Joint and sensor readings | Motor commands | Task progress |
+| Recommendation | User history | Item to show | Engagement |
+| Scheduling | Jobs and resources | Assignment | Less waiting or cost |
+
+## Deployment challenges
+- **Reward shaping:** the agent may exploit a badly designed reward.
+- **Sim-to-real gap:** the simulator differs from reality.
+- **Sample efficiency:** real interaction is slow and costly.
+- **Safety:** some actions must never be tried.
+
+## Homework
+Study one case study, such as AlphaGo, a trading RL paper or a robotics system, and come ready to discuss it.
+
+## Quiz
+<Quiz items={[
+  { q: 'Why use an LSTM in a policy?', options: ['To remember earlier observations', 'To remove the reward', 'To shrink the action space'], answer: 0, why: 'Its hidden state carries information across steps.' },
+  { q: 'What is the sim-to-real gap?', options: ['Slow code', 'Difference between simulator and reality', 'Missing labels'], answer: 1, why: 'A policy can work in simulation and fail outside it.' },
+]} />

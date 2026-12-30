@@ -1,0 +1,38 @@
+---
+title: "Week 5: LLMs and RAG"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import lab from '../../../../labs/week05.py?raw';
+
+**Goal:** understand how LLMs work and why RAG exists.
+
+## How LLMs work
+Text is split into **tokens**. A **transformer** predicts the next token, one step at a time. **Pretraining** learns from very large text collections; **fine-tuning** adapts the model further.
+
+## Limits
+- **Hallucination:** fluent but false statements
+- **Knowledge cutoff:** nothing after training
+- **Context window:** a limit on how much it can read at once
+
+## RAG
+Retrieval-Augmented Generation looks up relevant text and puts it in the prompt. It helps with missing or outdated knowledge, but does not guarantee a correct answer.
+
+```text
+documents → embed → vector store
+question  → embed → retrieve → augmented prompt → LLM → answer
+```
+
+**Embeddings** are vectors that place similar meanings close together. **Cosine similarity** compares their directions. Chroma, FAISS and Pinecone are common tools for searching them.
+
+## Demo
+<Code code={lab} lang="python" title="labs/week05.py" />
+
+## Homework
+Build a RAG pipeline over a PDF or your own notes.
+
+## Quiz
+<Quiz items={[
+  { q: 'What does RAG add to the prompt?', options: ['New model weights', 'Retrieved text', 'Random tokens'], answer: 1, why: 'The model reads the retrieved text; its weights do not change.' },
+  { q: 'What is a hallucination?', options: ['A false but fluent answer', 'A slow answer', 'A short answer'], answer: 0, why: 'Fluency is not evidence of truth.' },
+]} />

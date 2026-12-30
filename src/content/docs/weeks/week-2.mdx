@@ -1,0 +1,61 @@
+---
+title: "Week 2: RL algorithms"
+---
+import { Code } from '@astrojs/starlight/components';
+import Quiz from '../../../components/Quiz.astro';
+import QLearning from '../../../components/QLearning.astro';
+import lab from '../../../../labs/week02.py?raw';
+
+**Goal:** know which family of algorithms fits which problem.
+
+## Markov Decision Process
+An MDP has states, actions, transition probabilities, a reward function and a discount factor γ (gamma). A γ near 0 cares about immediate reward; near 1, about the long term. The **Markov property** means the current state holds everything needed to predict what comes next.
+
+## Value-based: Q-learning and DQN
+`Q(s, a)` estimates the total future reward of taking action `a` in state `s`.
+
+```text
+Q(s,a) ← Q(s,a) + α [ r + γ max Q(s',a') − Q(s,a) ]
+```
+
+**DQN** replaces the table with a neural network, and adds a replay buffer and a target network to stabilise training.
+
+## Try it
+<QLearning />
+
+## Policy-based: REINFORCE
+Learn the policy directly: make actions that led to high return more likely. It is simple, but its estimates are noisy.
+
+## Actor-critic
+The **actor** chooses actions. The **critic** estimates how good the situation is, which reduces the noise.
+
+## PPO
+Proximal Policy Optimization is an actor-critic method that limits how far each update can push the policy. That makes it stable and widely used.
+
+| Family | Good fit | Weak point |
+|---|---|---|
+| Value-based | Discrete actions | Hard with continuous actions |
+| Policy-based | Continuous actions | Noisy, needs many samples |
+| Actor-critic | A good general default | More parts to tune |
+
+## Demo
+<Code code={lab} lang="python" title="labs/week02.py" />
+
+To compare with PPO (needs `stable-baselines3`):
+
+```python
+import gymnasium as gym
+from stable_baselines3 import PPO
+
+model = PPO("MlpPolicy", gym.make("CartPole-v1"), seed=0, verbose=1)
+model.learn(total_timesteps=50_000)
+```
+
+## Homework
+Change the reward function or a hyperparameter and describe what happens to training.
+
+## Quiz
+<Quiz items={[
+  { q: 'Which method learns Q(s, a) values?', options: ['REINFORCE', 'Q-learning', 'Random search'], answer: 1, why: 'Q-learning is value-based.' },
+  { q: 'What does PPO limit?', options: ['The size of each policy change', 'The number of states', 'The reward'], answer: 0, why: 'Smaller, controlled updates keep training stable.' },
+]} />

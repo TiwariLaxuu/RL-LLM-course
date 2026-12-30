@@ -1,0 +1,32 @@
+---
+title: "Week 4: RL project"
+---
+import { Code } from '@astrojs/starlight/components';
+import lab from '../../../../labs/week04.py?raw';
+
+**Goal:** apply weeks 1 to 3 in a hands-on project.
+
+## Choose one
+1. A classic control task with custom reward shaping
+2. A simple trading agent on historical or simulated data
+3. **Advanced:** a robotics agent (humanoid, MuJoCo). Training can take far longer than one session.
+
+## Define the problem first
+Write down the state, action space, reward, end of an episode, a baseline to beat and how you will measure success.
+
+## Trading starter
+The prices here are random noise, so no strategy has a real edge. Use it to test your code, and be suspicious of large profits.
+
+<Code code={lab} lang="python" title="labs/week04.py" />
+
+## Presentation
+Show your environment, approach and results, including what did not work.
+
+## Common pitfalls
+- Testing on the training data
+- Reporting only the best seed
+- Ignoring costs or using future information
+- No baseline
+
+## Deliverable
+Working code and a short results write-up or demo. Production RL would also need monitoring, safety limits and retraining.

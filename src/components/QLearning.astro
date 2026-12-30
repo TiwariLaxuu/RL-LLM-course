@@ -1,0 +1,80 @@
+---
+---
+<div class="ql not-content">
+  <div class="controls">
+    <label>Learning rate α <input id="alpha" type="range" min="0.05" max="1" step="0.05" value="0.5"><output></output></label>
+    <label>Discount γ <input id="gamma" type="range" min="0" max="0.99" step="0.01" value="0.9"><output></output></label>
+    <label>Exploration ε <input id="eps" type="range" min="0" max="1" step="0.05" value="0.2"><output></output></label>
+  </div>
+  <button id="one">Train 1 episode</button>
+  <button id="many">Train 100 episodes</button>
+  <button id="reset">Reset</button>
+  <p id="info"></p>
+  <div id="grid"></div>
+  <p>S = start, G = goal (+1), X = pit (-1). Each cell shows the best action and its Q-value.</p>
+</div>
+
+<style>
+  label { display: flex; gap: .75rem; align-items: center; }
+  button { margin: .5rem .5rem 0 0; padding: .4rem .8rem; cursor: pointer; }
+  #grid { display: grid; grid-template-columns: repeat(4, 5rem); gap: 4px; }
+  #grid :global(div) { height: 5rem; border: 1px solid var(--sl-color-gray-5); display: flex;
+    flex-direction: column; align-items: center; justify-content: center; margin: 0; }
+</style>
+
+<script>
+  const N = 4, GOAL = 15, PIT = 9, ARROWS = ['↑', '→', '↓', '←'];
+  let Q: number[][] = [], episodes = 0;
+  const el = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const val = (id: string) => Number(el(id).value);
+
+  function step(s: number, a: number) {
+    let r = Math.floor(s / N), c = s % N;
+    if (a === 0) r = Math.max(r - 1, 0);
+    if (a === 1) c = Math.min(c + 1, N - 1);
+    if (a === 2) r = Math.min(r + 1, N - 1);
+    if (a === 3) c = Math.max(c - 1, 0);
+    const next = r * N + c;
+    return { next, reward: next === GOAL ? 1 : next === PIT ? -1 : -0.01, done: next === GOAL || next === PIT };
+  }
+  const best = (s: number) => {
+    const m = Math.max(...Q[s]);
+    const ties = [0, 1, 2, 3].filter((a) => Q[s][a] === m);
+    return ties[Math.floor(Math.random() * ties.length)];
+  };
+  function episode() {
+    let s = 0;
+    for (let t = 0; t < 100; t++) {
+      const a = Math.random() < val('eps') ? Math.floor(Math.random() * 4) : best(s);
+      const { next, reward, done } = step(s, a);
+      const target = reward + (done ? 0 : val('gamma') * Math.max(...Q[next]));
+      Q[s][a] += val('alpha') * (target - Q[s][a]);
+      s = next;
+      if (done) break;
+    }
+    episodes++;
+  }
+  function draw() {
+    el('grid').innerHTML = Q.map((q, s) => {
+      if (s === GOAL) return '<div>G</div>';
+      if (s === PIT) return '<div>X</div>';
+      const m = Math.max(...q);
+      const arrow = q.every((v) => v === 0) ? '·' : ARROWS[q.indexOf(m)];
+      return `<div>${s === 0 ? 'S ' : ''}${arrow}<small>${m.toFixed(2)}</small></div>`;
+    }).join('');
+    el('info').textContent = `Episodes: ${episodes}`;
+    ['alpha', 'gamma', 'eps'].forEach((id) => (el(id).nextElementSibling!.textContent = el(id).value));
+  }
+  function reset() {
+    Q = Array.from({ length: N * N }, () => [0, 0, 0, 0]);
+    episodes = 0;
+    draw();
+  }
+  if (document.getElementById('grid')) {
+    el('one').onclick = () => { episode(); draw(); };
+    el('many').onclick = () => { for (let i = 0; i < 100; i++) episode(); draw(); };
+    el('reset').onclick = reset;
+    ['alpha', 'gamma', 'eps'].forEach((id) => (el(id).oninput = draw));
+    reset();
+  }
+</script>
